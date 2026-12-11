@@ -3,8 +3,16 @@ title: "Factors Associated with Infant Mortality Across Countries in 2022"
 author: "Mohammed AlRashdi, Mohammed AlAzri, Abdulwahab AlSarhani"
 format:
   html:
+    theme: cosmo
     toc: true
-editor: source
+    toc-location: left
+    embed-resources: true
+    self-contained-math: true
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
 ---
 
 # Economic Development and Health Outcomes Across Countries in 2022
