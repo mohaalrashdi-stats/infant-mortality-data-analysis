@@ -1,5 +1,9 @@
 # Factors Associated with Infant Mortality Across Countries in 2022
 
+## Online Statistical Report
+
+[View the Full Statistical Analysis](https://mohaalrashdi-stats.github.io/infant-mortality-data-analysis/Project_1.html)
+
 ![Language](https://img.shields.io/badge/Language-R-276DC3)
 ![Report](https://img.shields.io/badge/Report-Quarto-4B80C6)
 ![Methods](https://img.shields.io/badge/Methods-Statistical%20Inference-168579)
