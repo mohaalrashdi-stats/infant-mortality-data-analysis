@@ -1,0 +1,914 @@
+---
+title: "Factors Associated with Infant Mortality Across Countries in 2022"
+author: "Mohammed AlRashdi, Mohammed AlAzri, Abdulwahab AlSarhani"
+format:
+  html:
+    toc: true
+editor: source
+---
+
+# Economic Development and Health Outcomes Across Countries in 2022
+
+## Introduction
+
+Infant mortality is an important indicator of a country's health conditions. Infant mortality rates may differ between countries due to economic conditions and healthcare resources.
+
+This project uses World Bank data from 2022 to investigate how income groups, GDP per capita, and the number of physicians are associated with infant mortality across countries.
+
+We use Exploratory Data Analysis (EDA) and statistical inference to examine these relationships and identify important patterns.
+
+## Data Source
+
+The dataset was obtained from **World Bank Open Data**, an official source of international economic, demographic, and health statistics.
+
+The data were collected from two World Bank sources:
+
+-   **World Development Indicators (WDI):** Economic and health indicators downloaded from World Bank DataBank for 2022, covering 217 countries and economies.
+-   **Historical Income Classification:** The World Bank's historical income classification file (`OGHIST.xlsx`), using the "Country Analytical History" worksheet and the column corresponding to calendar year 2022.
+
+The World Development Indicators provide numerical measurements, while the historical income classification identifies the income group of each country or economy.
+
+Combining these two sources allows us to compare health outcomes across different economic levels.
+
+## Data Preparation
+
+The original data were downloaded and prepared using R. The following steps were performed to create the final dataset.
+
+**Importing and reshaping the Data**
+
+The World Development Indicators were downloaded in long format, where each row represents a country-indicator combination.
+
+Missing values were represented by `".."` in the original file. These entries were converted to `NA` in R to ensure that missing observations were correctly recognized during the analysis.
+
+The dataset was transformed from long format to wide format using the `pivot_wider()` function, this produced a dataset with one row per country or economy and a separate column for each indicator.
+
+**Adding Income Groups**
+
+Income classifications were obtained from the World Bank's historical classification file because they were not included in the numerical indicators download.
+
+The two datasets were merged using the three-letter country code as a common identifier through the `left_join()` function.
+
+The income-group codes were converted into their full labels:
+
+-   L — Low income
+-   LM — Lower middle income
+-   UM — Upper middle income
+-   H — High income
+
+**Reproducibility**
+
+The original downloaded files were preserved without modification. All data preparation steps were performed using R code so that the final dataset could be reproduced from the original sources.
+
+## Final Dataset
+
+The prepared dataset contains **217 observations and 12 variables**, where each observation represents a country or economy in 2022.
+
+The dataset includes both categorical and numerical variables, such as income group, life expectancy, GDP per capita, and infant mortality.
+
+Some variables contain missing values, and some numerical measurements have potentially extreme observations. These issues will be investigated in the Data Quality Assessment section before proceeding with statistical analysis.
+
+## Research Questions
+
+This project focuses on three research questions to investigate the factors associated with infant mortality across countries in 2022.
+
+**RQ1.** Does the mean infant mortality rate differ across the four World Bank income groups?
+
+**RQ2.** What is the relationship between GDP per capita and infant mortality rate across countries?
+
+**RQ3.** Is the number of physicians per 1,000 people associated with infant mortality rate across countries?
+
+# Dataset Inspection
+
+Before performing the statistical analysis, we first examine the dataset structure, variable types, and initial observations.
+
+```{r}
+# Load the dataset
+data <- read.csv("worldbank_2022.csv")
+
+# Dataset dimensions
+dim(data)
+
+# Variable names
+names(data)
+
+# Variable types
+str(data)
+
+# First six observations
+head(data)
+```
+
+# Data Quality Assessment
+
+Before conducting Exploratory Data Analysis (EDA) and statistical inference, we assess the quality of the dataset. This step is important because missing values, duplicate observations, inconsistent measurements, and outliers may affect the reliability of statistical results.
+
+We begin by examining missing values and duplicate country records.
+
+## Missing Values
+
+Identifying Missing Values helps us determine how much information is available for each variable and whether further data preparation is needed.
+
+```{r}
+# Count missing values for each variable
+missing_count <- colSums(is.na(data))
+
+# Calculate missing percentages
+missing_percent <- round(missing_count / nrow(data) * 100, 2)
+
+# summary table
+missing_summary <- data.frame(
+  Variable = names(data),
+  Missing = missing_count,
+  Percentage = missing_percent,
+  row.names = NULL
+)
+
+knitr::kable(missing_summary)
+```
+
+The results show that some variables have missing values. Among the variables used in our research questions, physicians has the most missing values (42.40%), followed by infant mortality (9.68%), GDP per capita (3.69%), and income group (0.46%).
+
+Other variables, such as the Gini index, also have many missing values, but they are not used in our analysis.
+
+The missing values, especially in physicians, may affect our results, so we need to consider them during data preparation.
+
+### Investigation of Missing Data Patterns
+
+We examine missing values in the variables used in our three research questions across income groups. This helps us check whether missingness is concentrated in particular groups.
+
+```{r}
+library(dplyr)
+
+missing_review <- data %>%
+  mutate(
+    income_group = ifelse(is.na(income),
+                          "Unknown", as.character(income))
+  ) %>%
+  group_by(income_group) %>%
+  summarise(
+    N = n(),
+    Infant_Missing = sum(is.na(infant_mort)),
+    Infant_Percent = round(mean(is.na(infant_mort)) * 100, 2),
+    GDP_Missing = sum(is.na(gdp_pc)),
+    GDP_Percent = round(mean(is.na(gdp_pc)) * 100, 2),
+    Physicians_Missing = sum(is.na(physicians)),
+    Physicians_Percent = round(mean(is.na(physicians)) * 100, 2),
+    .groups = "drop"
+  )
+
+knitr::kable(missing_review)
+```
+
+The results show that all missing infant mortality values are from high-income countries. GDP per capita has the highest missing percentage among low-income countries, while physicians has substantial missing values across several income groups.
+
+This suggests that missingness is not evenly distributed across income groups, which may affect our results.
+
+**Data Preparation Decision:**
+
+After examining the missing values, we decided to use complete-case analysis separately for each research question.
+
+We will keep the original dataset unchanged and avoid replacing missing values with estimated values, as this could affect the statistical results.
+
+However, missing values are not evenly distributed across income groups. Therefore, our findings may be affected by missing data, and we will consider this limitation when interpreting the results.
+
+## Duplicate Observations
+
+Since each row should represent a unique country or economy, we check for duplicate country codes. Duplicate records could incorrectly give certain countries more weight in the analysis.
+
+```{r}
+# Check duplicate country codes
+sum(duplicated(data$code))
+```
+
+The duplicate check returned **0 duplicate country codes**, indicating that each of the 217 countries or economies appears only once in the dataset, no duplicate records need to be removed, and all 217 observations are retained at this stage.
+
+## Initial Outlier Detection
+
+We use the interquartile range (IQR) rule to identify potential outliers in the numerical variables relevant to our research questions.
+
+An observation is flagged when it falls below Q1 - 1.5 × IQR or above Q3 + 1.5 × IQR.
+
+```{r}
+# Function to identify potential outliers
+count_outliers <- function(x) {
+  x <- x[!is.na(x)]
+
+  Q1 <- quantile(x, 0.25)
+  Q3 <- quantile(x, 0.75)
+  IQR_value <- IQR(x)
+
+  lower <- Q1 - 1.5 * IQR_value
+  upper <- Q3 + 1.5 * IQR_value
+
+  sum(x < lower | x > upper)
+}
+
+# Count potential outliers
+sapply(data[c("infant_mort", "gdp_pc", "physicians")],
+       count_outliers)
+
+```
+
+Using the IQR method, we found 4 potential outliers in infant mortality and 16 in GDP per capita. No outliers were found in the physicians variable.
+
+We will investigate these outliers before deciding how to handle them.
+
+## Investigation of Potential Outliers
+
+After identifying the number of potential outliers, we examine the corresponding countries and their values. This helps determine whether the extreme observations are plausible or require further investigation.
+
+```{r}
+# Function to identify countries with outliers
+find_outliers <- function(var_name) {
+
+  x <- data[[var_name]]
+
+  Q1 <- quantile(x, 0.25, na.rm = TRUE)
+  Q3 <- quantile(x, 0.75, na.rm = TRUE)
+  IQR_value <- IQR(x, na.rm = TRUE)
+
+  lower <- Q1 - 1.5 * IQR_value
+  upper <- Q3 + 1.5 * IQR_value
+
+  outlier_rows <- !is.na(x) & (x < lower | x > upper)
+
+  result <- data.frame(
+    Country = data$country[outlier_rows],
+    Value = x[outlier_rows]
+  )
+
+  result[order(result$Value), ]
+}
+
+# Identify outlier countries
+find_outliers("infant_mort")
+find_outliers("gdp_pc")
+find_outliers("physicians")
+
+```
+
+The results show 4 potential outliers in infant mortality and 16 in GDP per capita, while no outliers were found in physicians.
+
+The Central African Republic has the highest infant mortality rate (206.8). The GDP per capita outliers are mainly high-income countries and economies.
+
+We will keep these observations for now because they may represent real differences between countries. However, we need to investigate their values and consider their effect on our analysis.
+
+# Data Cleaning and Preparation
+
+Before starting the analysis, We check for invalid values in infant mortality, GDP per capita, and the number of physicians. We also identify countries with missing income group information.
+
+## Checking Invalid Values
+
+```{r}
+
+# Check invalid numerical values
+sum(data$infant_mort < 0 | data$infant_mort > 1000,
+    na.rm = TRUE)
+sum(data$gdp_pc <= 0, na.rm = TRUE)
+sum(data$physicians < 0, na.rm = TRUE)
+
+# Check the country with missing income group
+data[is.na(data$income), c("country", "code")]
+
+```
+
+### Interpretation
+
+The results show no invalid values in infant mortality, GDP per capita, or physicians based on our checks.
+
+Venezuela is the only country with a missing income group. We will keep it in the original dataset but exclude it from RQ1 because income group is required for that analysis.
+
+## Handling Missing Values
+
+Since each research question uses different variables, we use complete observations for the variables required in each question. This allows us to keep as much available data as possible.
+
+```{r}
+# Keep the original dataset
+data_clean <- data
+
+# Q1: Income group and infant mortality
+q1_data <- data_clean[
+  complete.cases(data_clean[, c("income", "infant_mort")]), ]
+
+# Order the income groups
+q1_data$income <- factor(
+  q1_data$income,
+  levels = c("Low income", "Lower middle income",
+             "Upper middle income", "High income")
+)
+
+# Q2: GDP per capita and infant mortality
+q2_data <- data_clean[
+  complete.cases(data_clean[, c("gdp_pc", "infant_mort")]), ]
+
+# Q3: Physicians and infant mortality
+q3_data <- data_clean[
+  complete.cases(data_clean[, c("physicians", "infant_mort")]), ]
+
+# Summary of available observations
+sample_sizes <- data.frame(
+  Question = c("Q1", "Q2", "Q3"),
+  Observations = c(nrow(q1_data),
+                   nrow(q2_data),
+                   nrow(q3_data))
+)
+
+knitr::kable(sample_sizes)
+
+```
+
+After handling missing values, we have 195 observations for Q1, 190 for Q2, and 125 for Q3.
+
+We removed observations with missing values separately for each question to avoid unnecessary data loss. However, missing values are not evenly distributed across income groups, which may introduce bias into our results, especially in Q3.
+
+## Overall Exploratory Data Analysis
+
+Before examining the research questions, we explore the overall distribution of infant mortality across countries in 2022.
+
+### Distribution of Infant Mortality
+
+We use a histogram to examine the distribution of infant mortality and identify possible skewness and extreme observations.
+
+```{r}
+library(ggplot2)
+        
+ggplot(data[!is.na(data$infant_mort), ],
+       aes(x = infant_mort)) +
+  geom_histogram(
+    bins = 30,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  labs(
+    title = "Distribution of Infant Mortality (2022)",
+    x = "Infant Mortality (per 1,000 Live Births)",
+    y = "Number of Countries"
+  ) +
+  theme_minimal()
+```
+
+The histogram shows that infant mortality in 2022 is strongly right-skewed. Most countries have relatively low infant mortality rates, while fewer countries have much higher rates.
+
+We also observe an extreme value of approximately 206.8 deaths per 1,000 live births. This indicates that infant mortality varies considerably across countries.
+
+Overall, the distribution appears non-normal, which is important to consider when selecting statistical methods.
+
+# RQ1: Infant Mortality Across Income Groups
+
+## Exploratory Data Analysis
+
+We first examine infant mortality across the four income groups using descriptive statistics and visualizations.
+
+### Descriptive Statistics
+
+We calculate the mean, median, standard deviation, minimum, and maximum infant mortality rate for each income group.
+
+These statistics help us compare infant mortality rates and their variability across the four groups.
+
+```{r}
+
+library(dplyr)
+library(ggplot2)
+
+# Descriptive statistics
+q1_summary <- q1_data %>%
+  group_by(income) %>%
+  summarise(
+    N = n(),
+    Mean = round(mean(infant_mort), 2),
+    Median = round(median(infant_mort), 2),
+    SD = round(sd(infant_mort), 2),
+    Minimum = round(min(infant_mort), 2),
+    Maximum = round(max(infant_mort), 2),
+    .groups = "drop"
+  )
+
+knitr::kable(q1_summary)
+
+```
+
+The results show that mean infant mortality decreases as income level increases. Low-income countries have the highest mean infant mortality rate (51.99), while high-income countries have the lowest (5.21).
+
+The standard deviation is also highest in low-income countries, showing greater variability. The difference between the mean and median in this group suggests that extreme values may affect the average.
+
+However, 21 high-income countries have missing infant mortality values, which may affect the comparison between income groups.
+
+### Boxplot of Infant Mortality by Income Group.
+
+We use a boxplot to compare the distribution of infant mortality across the four income groups. This graph helps us identify differences in medians, variability, and potential outliers.
+
+```{r}
+
+ggplot(q1_data, aes(x = income, y = infant_mort,
+                    fill = income)) +
+  geom_boxplot(alpha = 0.6, outlier.color = "red") +
+  labs(
+    title = "Infant Mortality by Income Group (2022)",
+    x = "Income Group",
+    y = "Infant Mortality (per 1,000 live births)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_text(angle = 20, hjust = 1)
+  )
+```
+
+The boxplot shows that infant mortality tends to decrease as income level increases. Low-income countries have the highest median infant mortality, while high-income countries have the lowest.
+
+Low-income countries also show greater variability. Several potential outliers appear in the groups, including an extreme value in the low-income group.
+
+## Statistical Inference
+
+### Differences in Mean Infant Mortality Across Income Groups
+
+We want to test whether mean infant mortality differs significantly across the four income groups.
+
+### Hypotheses
+
+$$
+H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4
+$$
+
+$$
+H_1: \text{At least one population mean infant mortality rate differs.}
+$$
+
+Where:
+
+-   $\mu_1$: Mean infant mortality rate for low-income countries.
+-   $\mu_2$: Mean infant mortality rate for lower-middle-income countries.
+-   $\mu_3$: Mean infant mortality rate for upper-middle-income countries.
+-   $\mu_4$: Mean infant mortality rate for high-income countries.
+
+We use a significance level of $\alpha = 0.05$.
+
+Before choosing a statistical test, we check the assumptions of normality and equal variances.
+
+### Checking Normality
+
+We use the Shapiro-Wilk test to check whether infant mortality is normally distributed within each income group.
+
+**Hypotheses:**
+
+-   $H_0$: Infant mortality is normally distributed within the group.
+-   $H_1$: Infant mortality is not normally distributed within the group.
+
+```{r}
+by(q1_data$infant_mort, q1_data$income, shapiro.test)
+```
+
+The Shapiro-Wilk test shows that all four income groups have p-values less than 0.05. Therefore, we reject the null hypothesis of normality for all groups.
+
+This gives evidence that infant mortality is not normally distributed within the income groups, so the normality assumption is not satisfied.
+
+### Checking Equality of Variances
+
+We use the Fligner-Killeen test to check whether infant mortality has equal variances across the four income groups.
+
+**Hypotheses:**
+
+$$
+H_0: \sigma_1^2 = \sigma_2^2 = \sigma_3^2 = \sigma_4^2
+$$
+
+$$
+H_1: \text{At least one variance differs.}
+$$
+
+```{r}
+fligner.test(infant_mort ~ income, data = q1_data)
+```
+
+The Fligner-Killeen test gives a chi-squared statistic of 58.421 and a p-value less than 0.05. Therefore, we reject the null hypothesis.
+
+This provides evidence that the variances of infant mortality differ significantly across the four income groups.
+
+### Welch ANOVA
+
+We use Welch ANOVA to compare mean infant mortality across the four income groups because the equal variance assumption is not satisfied. However, the data are also not normally distributed, so we interpret the results with caution.
+
+```{r}
+oneway.test(infant_mort ~ income, data = q1_data,
+            var.equal = FALSE)
+```
+
+Welch ANOVA gives an F-statistic of 56.222 and a p-value less than 0.001. Since the p-value is less than 0.05, we reject the null hypothesis.
+
+This provides evidence that at least one income group has a significantly different mean infant mortality rate.
+
+However, Welch ANOVA does not tell us which specific income groups differ. Therefore, we perform post-hoc comparisons to identify these differences.
+
+### Sensitivity Analysis
+
+We repeat Welch ANOVA after temporarily excluding the highest infant mortality observation to check whether it strongly affects our conclusion.
+
+```{r}
+q1_sensitivity <- q1_data[-which.max(q1_data$infant_mort), ]
+
+oneway.test(infant_mort ~ income,
+            data = q1_sensitivity,
+            var.equal = FALSE)
+```
+
+After excluding the highest infant mortality observation, the Welch ANOVA remains significant (F = 83.527, p \< 0.05).
+
+This shows that our conclusion does not change when the extreme observation is excluded. However, the non-normality of the data is still a limitation.
+
+### Post-Hoc Comparisons
+
+We use pairwise Welch t-tests because the income groups have unequal variances. Since we perform six pairwise comparisons, we apply Holm adjustment to control the risk of Type I errors (false positives). This allows us to identify which income groups have significantly different mean infant mortality rates.
+
+```{r}
+pairwise.t.test(q1_data$infant_mort,
+                q1_data$income,
+                pool.sd = FALSE,
+                p.adjust.method = "holm")
+```
+
+The pairwise Welch t-tests with Holm adjustment show significant differences in mean infant mortality for all six comparisons between income groups (all adjusted p-values \< 0.05).
+
+Based on the descriptive statistics, low-income countries have the highest mean infant mortality, while high-income countries have the lowest.
+
+
+### Confidence Intervals for Pairwise Mean Differences
+
+In addition to the Holm-adjusted p-values, we calculate Bonferroni-adjusted Welch confidence intervals for the six pairwise comparisons.
+
+These intervals help us estimate the size and direction of the differences between income groups while accounting for multiple comparisons.
+
+
+### Calculating the Bonferroni-Adjusted Confidence Level
+
+We use a 95% overall confidence level, with a significance level of $\alpha = 0.05$.
+
+Since we have four income groups, the total number of pairwise comparisons is:
+
+$$
+m = \frac{4(4-1)}{2} = 6
+$$
+
+To control the family-wise error rate, we apply the Bonferroni adjustment by dividing the significance level by the number of comparisons:
+
+$$
+\alpha^* = \frac{\alpha}{m}
+= \frac{0.05}{6}
+= 0.008333
+$$
+
+Therefore, the confidence level for each individual comparison is:
+
+$$
+\begin{aligned}
+CL &= 1-\alpha^* \\
+   &= 1-0.008333 \\
+   &= 0.991667 \\
+   &\approx 99.17\%
+\end{aligned}
+$$
+
+Thus, we use approximately 99.17% confidence intervals for each pairwise Welch comparison to maintain an overall family-wise confidence level of at least 95%.
+
+```{r}
+# Bonferroni-adjusted Welch confidence intervals
+
+alpha <- 0.05
+
+groups <- levels(droplevels(q1_data$income))
+
+pairs <- combn(groups, 2, simplify = FALSE)
+
+results <- lapply(pairs, function(pair) {
+
+  x <- q1_data$infant_mort[
+    q1_data$income == pair[1]
+  ]
+
+  y <- q1_data$infant_mort[
+    q1_data$income == pair[2]
+  ]
+
+  test <- t.test(
+    x, y,
+    var.equal = FALSE,
+    conf.level = 1 - alpha / length(pairs)
+  )
+
+  data.frame(
+    Comparison = paste(pair[1], "vs", pair[2]),
+    Mean_Difference = unname(test$estimate[1] -
+                             test$estimate[2]),
+    Lower_CI = test$conf.int[1],
+    Upper_CI = test$conf.int[2],
+    p_value = test$p.value
+  )
+})
+
+ci_results <- do.call(rbind, results)
+
+# Apply Holm adjustment to the six p-values
+ci_results$Holm_Adjusted_p <- p.adjust(
+  ci_results$p_value,
+  method = "holm"
+)
+
+# Display the final comparison table
+ci_table <- data.frame(
+  Comparison = ci_results$Comparison,
+  Mean_Difference = round(ci_results$Mean_Difference, 2),
+  Lower_CI = round(ci_results$Lower_CI, 2),
+  Upper_CI = round(ci_results$Upper_CI, 2),
+  Holm_Adjusted_p = signif(
+    ci_results$Holm_Adjusted_p, 3
+  )
+)
+
+knitr::kable(
+  ci_table,
+  row.names = FALSE,
+  caption = "Pairwise Welch Mean Differences with Bonferroni Confidence Intervals"
+)
+```
+The Bonferroni-adjusted Welch confidence intervals show that all six pairwise mean differences are statistically significant, as none of the confidence intervals include zero.
+
+The largest estimated difference is between low-income and high-income countries, with a mean difference of 46.78 deaths per 1,000 live births and a confidence interval of [26.69, 66.87].
+
+All mean differences are positive in the reported comparison order, indicating that lower-income groups have higher mean infant mortality rates than higher-income groups.
+
+These results support our previous post-hoc findings and provide additional information about the magnitude and uncertainty of the differences between income groups.
+
+### Conclusion for Q1
+
+The results show that mean infant mortality differs significantly across the four income groups in 2022 (Welch ANOVA, p < 0.001). The post-hoc comparisons also show significant differences between all six pairs of income groups.
+
+Based on the descriptive statistics, mean infant mortality decreases as income level increases, with low-income countries having the highest mean (51.99) and high-income countries having the lowest (5.21).
+
+The sensitivity analysis supports this finding, as the overall result remains significant after excluding the highest observation.
+
+However, strong non-normality and missing infant mortality values in the high-income group are important limitations when interpreting these results.
+
+# RQ2: GDP per Capita and Infant Mortality
+
+## Exploratory Data Analysis
+
+We examine the relationship between GDP per capita and infant mortality across countries in 2022 using descriptive statistics and visualizations.
+
+Our goal is to understand whether countries with higher GDP per capita tend to have lower infant mortality rates.
+
+### Descriptive Statistics
+
+We calculate descriptive statistics for GDP per capita and infant mortality to understand their distributions and variability before examining the relationship between them.
+
+```{r}
+
+# Descriptive statistics for Q2
+q2_summary <- data.frame(
+  Variable = c("GDP per capita", "Infant mortality"),
+  N = nrow(q2_data),
+  Mean = round(sapply(q2_data[c("gdp_pc", "infant_mort")], mean), 2),
+  Median = round(sapply(q2_data[c("gdp_pc", "infant_mort")], median), 2),
+  SD = round(sapply(q2_data[c("gdp_pc", "infant_mort")], sd), 2),
+  Minimum = round(sapply(q2_data[c("gdp_pc", "infant_mort")], min), 2),
+  Maximum = round(sapply(q2_data[c("gdp_pc", "infant_mort")], max), 2)
+)
+
+knitr::kable(q2_summary, row.names = FALSE)
+```
+
+The results show that GDP per capita and infant mortality have means higher than their medians, suggesting right-skewed distributions.
+
+Both variables also show high variability, with some countries having extremely high values.
+
+### Scatterplot of GDP per Capita and Infant Mortality
+
+We use a scatterplot to examine the relationship between GDP per capita and infant mortality. A logarithmic scale is used for GDP per capita because its values vary greatly across countries.
+
+```{r}
+ggplot(q2_data, aes(x = gdp_pc, y = infant_mort)) +
+  geom_point(color = "steelblue", alpha = 0.6) +
+  geom_smooth(method = "loess", se = FALSE, color = "red") +
+  scale_x_log10() +
+  labs(
+    title = "GDP per Capita and Infant Mortality (2022)",
+    x = "GDP per Capita (Log Scale)",
+    y = "Infant Mortality (per 1,000 Live Births)"
+  ) +
+  theme_minimal()
+```
+
+The scatterplot shows a negative relationship between GDP per capita and infant mortality. Countries with higher GDP per capita tend to have lower infant mortality rates.
+
+Each blue point represents one country, while the red curve shows the general pattern of the relationship. We used a logarithmic scale because GDP per capita varies greatly between countries. This makes the scatterplot easier to read and helps us see the relationship more clearly.
+
+The relationship appears nonlinear, with infant mortality decreasing more sharply at lower GDP levels. Some extreme observations are also present, especially among countries with lower GDP per capita.
+
+## Statistical Inference
+
+### Relationship Between GDP per Capita and Infant Mortality
+
+We use Spearman's rank correlation to examine the relationship between GDP per capita and infant mortality because the scatterplot shows a nonlinear, decreasing pattern with extreme observations.
+
+### Hypotheses
+
+$$
+H_0: \rho_s = 0
+$$
+
+$$
+H_1: \rho_s \neq 0
+$$
+
+Where $\rho_s$ represents the population Spearman rank correlation coefficient.
+
+We use a significance level of $\alpha = 0.05$.
+
+### Spearman Correlation Test
+
+```{r}
+cor.test(q2_data$gdp_pc,
+         q2_data$infant_mort,
+         method = "spearman",
+         exact = FALSE)
+```
+
+Spearman's correlation coefficient is -0.854, with a p-value less than 0.05. Therefore, we reject the null hypothesis.
+
+This indicates a strong, statistically significant negative relationship between GDP per capita and infant mortality. Countries with higher GDP per capita tend to have lower infant mortality rates.
+
+**However, correlation does not imply causation.**
+
+### Sensitivity Analysis
+
+We repeat Spearman's correlation test after temporarily excluding the highest infant mortality observation to check whether it affects our conclusion.
+
+```{r}
+q2_sensitivity <- q2_data[-which.max(q2_data$infant_mort), ]
+
+cor.test(q2_sensitivity$gdp_pc,
+         q2_sensitivity$infant_mort,
+         method = "spearman",
+         exact = FALSE)
+```
+
+### Interpretation
+
+After excluding the highest infant mortality observation, Spearman's correlation remains strong and negative (rho = -0.852, p \< 0.05).
+
+The result is very similar to the original correlation (-0.854), suggesting that the extreme observation has little effect on our conclusion.
+
+### Conclusion for Q2
+
+The results show a strong, statistically significant negative relationship between GDP per capita and infant mortality in 2022.
+
+Countries with higher GDP per capita tend to have lower infant mortality rates. The sensitivity analysis supports this finding.
+
+However, missing values may affect the results, and correlation does not imply causation.
+
+# RQ3: Physicians and Infant Mortality
+
+## Exploratory Data Analysis
+
+We examine the relationship between the number of physicians per 1,000 people and infant mortality across countries in 2022.
+
+Our goal is to investigate whether countries with more physicians tend to have lower infant mortality rates.
+
+### Descriptive Statistics
+
+We calculate the mean, median, standard deviation, minimum, and maximum for physicians and infant mortality.
+
+```{r}
+# Descriptive statistics for Q3
+q3_summary <- data.frame(
+  Variable = c("Physicians", "Infant mortality"),
+  N = nrow(q3_data),
+  Mean = round(sapply(q3_data[c("physicians", "infant_mort")], mean), 2),
+  Median = round(sapply(q3_data[c("physicians", "infant_mort")], median), 2),
+  SD = round(sapply(q3_data[c("physicians", "infant_mort")], sd), 2),
+  Minimum = round(sapply(q3_data[c("physicians", "infant_mort")], min), 2),
+  Maximum = round(sapply(q3_data[c("physicians", "infant_mort")], max), 2)
+)
+
+knitr::kable(q3_summary, row.names = FALSE)
+```
+
+The results show that countries have an average of 2.18 physicians per 1,000 people and an average infant mortality rate of 22.22 deaths per 1,000 live births.
+
+Infant mortality has a much higher mean than median, suggesting a right-skewed distribution with some extreme values. Both variables show variation across countries.
+
+### Scatterplot of Physicians and Infant Mortality
+
+We use a scatterplot to examine the direction and shape of the relationship between physicians and infant mortality and identify possible extreme observations. Each blue point represents a country, while the red curve shows the general pattern of the relationship.
+
+```{r}
+ggplot(q3_data, aes(x = physicians, y = infant_mort)) +
+  geom_point(color = "steelblue", alpha = 0.6) +
+  geom_smooth(method = "loess", se = FALSE, color = "red") +
+  labs(
+    title = "Physicians and Infant Mortality (2022)",
+    x = "Physicians (per 1,000 People)",
+    y = "Infant Mortality (per 1,000 Live Births)"
+  ) +
+  theme_minimal()
+```
+
+The scatterplot shows a negative relationship between the number of physicians and infant mortality. Countries with more physicians tend to have lower infant mortality rates.
+
+The relationship appears nonlinear, with a sharp decrease at lower physician levels and a flatter pattern at higher levels. We also observe an extreme infant mortality value among countries with very few physicians.
+
+However, many countries have missing physician data, so this relationship may not fully represent all countries.
+
+## Statistical Inference
+
+### Relationship Between Physicians and Infant Mortality
+
+We use Spearman's rank correlation to examine the relationship between physicians and infant mortality because the scatterplot suggests a nonlinear relationship with an extreme observation.
+
+### Hypotheses
+
+$$
+H_0: \rho_s = 0
+$$
+
+$$
+H_1: \rho_s \neq 0
+$$
+
+Where $\rho_s$ represents the population Spearman rank correlation coefficient.
+
+We use a significance level of $\alpha = 0.05$.
+
+### Spearman Correlation Test
+
+```{r}
+cor.test(q3_data$physicians,
+         q3_data$infant_mort,
+         method = "spearman",
+         exact = FALSE)
+```
+
+Spearman's correlation coefficient is -0.837, with a p-value less than 0.05. Therefore, we reject the null hypothesis.
+
+This indicates a strong, statistically significant negative relationship between the number of physicians and infant mortality. Countries with more physicians tend to have lower infant mortality rates.
+
+### Sensitivity Analysis
+
+We repeat Spearman's correlation test after temporarily excluding the highest infant mortality observation to check whether it affects our conclusion.
+
+```{r}
+q3_sensitivity <- q3_data[-which.max(q3_data$infant_mort), ]
+
+cor.test(q3_sensitivity$physicians,
+         q3_sensitivity$infant_mort,
+         method = "spearman",
+         exact = FALSE)
+```
+
+After excluding the highest infant mortality observation, Spearman's correlation remains strong and negative (rho = -0.833, p \< 0.05).
+
+The result is very similar to the original correlation (-0.837), suggesting that the extreme observation has little effect on our conclusion.
+
+### Conclusion for Q3
+
+The results show a strong, statistically significant negative relationship between the number of physicians and infant mortality in 2022.
+
+Countries with more physicians per 1,000 people tend to have lower infant mortality rates. The sensitivity analysis supports this finding.
+
+However, 42.40% of physician observations are missing, which may affect how representative our results are. Also, correlation does not imply causation.
+
+# Overall Conclusion
+
+This project investigated factors associated with infant mortality across countries in 2022 using World Bank data.
+
+Our results show that:
+
+-   **RQ1:** Mean infant mortality differs significantly across income groups. Low-income countries have the highest rates, while high-income countries have the lowest.
+-   **RQ2:** GDP per capita has a strong negative correlation with infant mortality (rho = -0.854).
+-   **RQ3:** The number of physicians has a strong negative correlation with infant mortality (rho = -0.837).
+
+The sensitivity analyses showed that our main conclusions remained similar after excluding the highest infant mortality observation.
+
+Overall, countries with higher income levels, higher GDP per capita, and more physicians tend to have lower infant mortality rates.
+
+These findings show statistical associations, but they do not prove that economic conditions or physician availability directly cause changes in infant mortality.
+
+# Limitations
+
+This study has some limitations.
+
+First, the study uses observational data from 2022 only. Therefore, we cannot examine changes over time or establish causal relationships.
+
+Second, some variables have missing values, especially physicians (42.40%). Missing values are also not evenly distributed across income groups, which may introduce bias and affect our results.
+
+Third, the data contain extreme observations. Although our sensitivity analyses showed similar results after excluding the highest infant mortality observation, other extreme values may still affect the analysis.
+
+Finally, the normality and equal variance assumptions were not satisfied in Q1. We used Welch ANOVA to address unequal variances, but non-normality remains a limitation.
+
+# References
+
+The dataset was obtained from the World Bank's World Development Indicators for 2022. Historical World Bank income classifications were used to group countries by income level.
+
+**World Development Indicators:** databank.worldbank.org/source/world-development-indicators.
+
+**Income classifications:** https://datahelpdesk.worldbank.org/knowledgebase/articles/378834-how-does-the-world-bank-classify-countries
+
+

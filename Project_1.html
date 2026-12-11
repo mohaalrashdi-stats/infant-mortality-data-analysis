@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mohammed AlRashdi, Mohammed AlAzri, Abdulwahab AlSarhani">
+
+<title>Factors Associated with Infant Mortality Across Countries in 2022</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Project_1_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Project_1_files/libs/quarto-html/quarto.js"></script>
+<script src="Project_1_files/libs/quarto-html/popper.min.js"></script>
+<script src="Project_1_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Project_1_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Project_1_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Project_1_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Project_1_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Project_1_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Project_1_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#economic-development-and-health-outcomes-across-countries-in-2022" id="toc-economic-development-and-health-outcomes-across-countries-in-2022" class="nav-link active" data-scroll-target="#economic-development-and-health-outcomes-across-countries-in-2022">Economic Development and Health Outcomes Across Countries in 2022</a>
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source">Data Source</a></li>
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation">Data Preparation</a></li>
+  <li><a href="#final-dataset" id="toc-final-dataset" class="nav-link" data-scroll-target="#final-dataset">Final Dataset</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  </ul></li>
+  <li><a href="#dataset-inspection" id="toc-dataset-inspection" class="nav-link" data-scroll-target="#dataset-inspection">Dataset Inspection</a></li>
+  <li><a href="#data-quality-assessment" id="toc-data-quality-assessment" class="nav-link" data-scroll-target="#data-quality-assessment">Data Quality Assessment</a>
+  <ul class="collapse">
+  <li><a href="#missing-values" id="toc-missing-values" class="nav-link" data-scroll-target="#missing-values">Missing Values</a>
+  <ul class="collapse">
+  <li><a href="#investigation-of-missing-data-patterns" id="toc-investigation-of-missing-data-patterns" class="nav-link" data-scroll-target="#investigation-of-missing-data-patterns">Investigation of Missing Data Patterns</a></li>
+  </ul></li>
+  <li><a href="#duplicate-observations" id="toc-duplicate-observations" class="nav-link" data-scroll-target="#duplicate-observations">Duplicate Observations</a></li>
+  <li><a href="#initial-outlier-detection" id="toc-initial-outlier-detection" class="nav-link" data-scroll-target="#initial-outlier-detection">Initial Outlier Detection</a></li>
+  <li><a href="#investigation-of-potential-outliers" id="toc-investigation-of-potential-outliers" class="nav-link" data-scroll-target="#investigation-of-potential-outliers">Investigation of Potential Outliers</a></li>
+  </ul></li>
+  <li><a href="#data-cleaning-and-preparation" id="toc-data-cleaning-and-preparation" class="nav-link" data-scroll-target="#data-cleaning-and-preparation">Data Cleaning and Preparation</a>
+  <ul class="collapse">
+  <li><a href="#checking-invalid-values" id="toc-checking-invalid-values" class="nav-link" data-scroll-target="#checking-invalid-values">Checking Invalid Values</a>
+  <ul class="collapse">
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  </ul></li>
+  <li><a href="#handling-missing-values" id="toc-handling-missing-values" class="nav-link" data-scroll-target="#handling-missing-values">Handling Missing Values</a></li>
+  <li><a href="#overall-exploratory-data-analysis" id="toc-overall-exploratory-data-analysis" class="nav-link" data-scroll-target="#overall-exploratory-data-analysis">Overall Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#distribution-of-infant-mortality" id="toc-distribution-of-infant-mortality" class="nav-link" data-scroll-target="#distribution-of-infant-mortality">Distribution of Infant Mortality</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#rq1-infant-mortality-across-income-groups" id="toc-rq1-infant-mortality-across-income-groups" class="nav-link" data-scroll-target="#rq1-infant-mortality-across-income-groups">RQ1: Infant Mortality Across Income Groups</a>
+  <ul class="collapse">
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#descriptive-statistics" id="toc-descriptive-statistics" class="nav-link" data-scroll-target="#descriptive-statistics">Descriptive Statistics</a></li>
+  <li><a href="#boxplot-of-infant-mortality-by-income-group." id="toc-boxplot-of-infant-mortality-by-income-group." class="nav-link" data-scroll-target="#boxplot-of-infant-mortality-by-income-group.">Boxplot of Infant Mortality by Income Group.</a></li>
+  </ul></li>
+  <li><a href="#statistical-inference" id="toc-statistical-inference" class="nav-link" data-scroll-target="#statistical-inference">Statistical Inference</a>
+  <ul class="collapse">
+  <li><a href="#differences-in-mean-infant-mortality-across-income-groups" id="toc-differences-in-mean-infant-mortality-across-income-groups" class="nav-link" data-scroll-target="#differences-in-mean-infant-mortality-across-income-groups">Differences in Mean Infant Mortality Across Income Groups</a></li>
+  <li><a href="#hypotheses" id="toc-hypotheses" class="nav-link" data-scroll-target="#hypotheses">Hypotheses</a></li>
+  <li><a href="#checking-normality" id="toc-checking-normality" class="nav-link" data-scroll-target="#checking-normality">Checking Normality</a></li>
+  <li><a href="#checking-equality-of-variances" id="toc-checking-equality-of-variances" class="nav-link" data-scroll-target="#checking-equality-of-variances">Checking Equality of Variances</a></li>
+  <li><a href="#welch-anova" id="toc-welch-anova" class="nav-link" data-scroll-target="#welch-anova">Welch ANOVA</a></li>
+  <li><a href="#sensitivity-analysis" id="toc-sensitivity-analysis" class="nav-link" data-scroll-target="#sensitivity-analysis">Sensitivity Analysis</a></li>
+  <li><a href="#post-hoc-comparisons" id="toc-post-hoc-comparisons" class="nav-link" data-scroll-target="#post-hoc-comparisons">Post-Hoc Comparisons</a></li>
+  <li><a href="#confidence-intervals-for-pairwise-mean-differences" id="toc-confidence-intervals-for-pairwise-mean-differences" class="nav-link" data-scroll-target="#confidence-intervals-for-pairwise-mean-differences">Confidence Intervals for Pairwise Mean Differences</a></li>
+  <li><a href="#calculating-the-bonferroni-adjusted-confidence-level" id="toc-calculating-the-bonferroni-adjusted-confidence-level" class="nav-link" data-scroll-target="#calculating-the-bonferroni-adjusted-confidence-level">Calculating the Bonferroni-Adjusted Confidence Level</a></li>
+  <li><a href="#conclusion-for-q1" id="toc-conclusion-for-q1" class="nav-link" data-scroll-target="#conclusion-for-q1">Conclusion for Q1</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#rq2-gdp-per-capita-and-infant-mortality" id="toc-rq2-gdp-per-capita-and-infant-mortality" class="nav-link" data-scroll-target="#rq2-gdp-per-capita-and-infant-mortality">RQ2: GDP per Capita and Infant Mortality</a>
+  <ul class="collapse">
+  <li><a href="#exploratory-data-analysis-1" id="toc-exploratory-data-analysis-1" class="nav-link" data-scroll-target="#exploratory-data-analysis-1">Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#descriptive-statistics-1" id="toc-descriptive-statistics-1" class="nav-link" data-scroll-target="#descriptive-statistics-1">Descriptive Statistics</a></li>
+  <li><a href="#scatterplot-of-gdp-per-capita-and-infant-mortality" id="toc-scatterplot-of-gdp-per-capita-and-infant-mortality" class="nav-link" data-scroll-target="#scatterplot-of-gdp-per-capita-and-infant-mortality">Scatterplot of GDP per Capita and Infant Mortality</a></li>
+  </ul></li>
+  <li><a href="#statistical-inference-1" id="toc-statistical-inference-1" class="nav-link" data-scroll-target="#statistical-inference-1">Statistical Inference</a>
+  <ul class="collapse">
+  <li><a href="#relationship-between-gdp-per-capita-and-infant-mortality" id="toc-relationship-between-gdp-per-capita-and-infant-mortality" class="nav-link" data-scroll-target="#relationship-between-gdp-per-capita-and-infant-mortality">Relationship Between GDP per Capita and Infant Mortality</a></li>
+  <li><a href="#hypotheses-1" id="toc-hypotheses-1" class="nav-link" data-scroll-target="#hypotheses-1">Hypotheses</a></li>
+  <li><a href="#spearman-correlation-test" id="toc-spearman-correlation-test" class="nav-link" data-scroll-target="#spearman-correlation-test">Spearman Correlation Test</a></li>
+  <li><a href="#sensitivity-analysis-1" id="toc-sensitivity-analysis-1" class="nav-link" data-scroll-target="#sensitivity-analysis-1">Sensitivity Analysis</a></li>
+  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1">Interpretation</a></li>
+  <li><a href="#conclusion-for-q2" id="toc-conclusion-for-q2" class="nav-link" data-scroll-target="#conclusion-for-q2">Conclusion for Q2</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#rq3-physicians-and-infant-mortality" id="toc-rq3-physicians-and-infant-mortality" class="nav-link" data-scroll-target="#rq3-physicians-and-infant-mortality">RQ3: Physicians and Infant Mortality</a>
+  <ul class="collapse">
+  <li><a href="#exploratory-data-analysis-2" id="toc-exploratory-data-analysis-2" class="nav-link" data-scroll-target="#exploratory-data-analysis-2">Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#descriptive-statistics-2" id="toc-descriptive-statistics-2" class="nav-link" data-scroll-target="#descriptive-statistics-2">Descriptive Statistics</a></li>
+  <li><a href="#scatterplot-of-physicians-and-infant-mortality" id="toc-scatterplot-of-physicians-and-infant-mortality" class="nav-link" data-scroll-target="#scatterplot-of-physicians-and-infant-mortality">Scatterplot of Physicians and Infant Mortality</a></li>
+  </ul></li>
+  <li><a href="#statistical-inference-2" id="toc-statistical-inference-2" class="nav-link" data-scroll-target="#statistical-inference-2">Statistical Inference</a>
+  <ul class="collapse">
+  <li><a href="#relationship-between-physicians-and-infant-mortality" id="toc-relationship-between-physicians-and-infant-mortality" class="nav-link" data-scroll-target="#relationship-between-physicians-and-infant-mortality">Relationship Between Physicians and Infant Mortality</a></li>
+  <li><a href="#hypotheses-2" id="toc-hypotheses-2" class="nav-link" data-scroll-target="#hypotheses-2">Hypotheses</a></li>
+  <li><a href="#spearman-correlation-test-1" id="toc-spearman-correlation-test-1" class="nav-link" data-scroll-target="#spearman-correlation-test-1">Spearman Correlation Test</a></li>
+  <li><a href="#sensitivity-analysis-2" id="toc-sensitivity-analysis-2" class="nav-link" data-scroll-target="#sensitivity-analysis-2">Sensitivity Analysis</a></li>
+  <li><a href="#conclusion-for-q3" id="toc-conclusion-for-q3" class="nav-link" data-scroll-target="#conclusion-for-q3">Conclusion for Q3</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#overall-conclusion" id="toc-overall-conclusion" class="nav-link" data-scroll-target="#overall-conclusion">Overall Conclusion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Factors Associated with Infant Mortality Across Countries in 2022</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mohammed AlRashdi, Mohammed AlAzri, Abdulwahab AlSarhani </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="economic-development-and-health-outcomes-across-countries-in-2022" class="level1">
+<h1>Economic Development and Health Outcomes Across Countries in 2022</h1>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Infant mortality is an important indicator of a country’s health conditions. Infant mortality rates may differ between countries due to economic conditions and healthcare resources.</p>
+<p>This project uses World Bank data from 2022 to investigate how income groups, GDP per capita, and the number of physicians are associated with infant mortality across countries.</p>
+<p>We use Exploratory Data Analysis (EDA) and statistical inference to examine these relationships and identify important patterns.</p>
+</section>
+<section id="data-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
+<p>The dataset was obtained from <strong>World Bank Open Data</strong>, an official source of international economic, demographic, and health statistics.</p>
+<p>The data were collected from two World Bank sources:</p>
+<ul>
+<li><strong>World Development Indicators (WDI):</strong> Economic and health indicators downloaded from World Bank DataBank for 2022, covering 217 countries and economies.</li>
+<li><strong>Historical Income Classification:</strong> The World Bank’s historical income classification file (<code>OGHIST.xlsx</code>), using the “Country Analytical History” worksheet and the column corresponding to calendar year 2022.</li>
+</ul>
+<p>The World Development Indicators provide numerical measurements, while the historical income classification identifies the income group of each country or economy.</p>
+<p>Combining these two sources allows us to compare health outcomes across different economic levels.</p>
+</section>
+<section id="data-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation">Data Preparation</h2>
+<p>The original data were downloaded and prepared using R. The following steps were performed to create the final dataset.</p>
+<p><strong>Importing and reshaping the Data</strong></p>
+<p>The World Development Indicators were downloaded in long format, where each row represents a country-indicator combination.</p>
+<p>Missing values were represented by <code>".."</code> in the original file. These entries were converted to <code>NA</code> in R to ensure that missing observations were correctly recognized during the analysis.</p>
+<p>The dataset was transformed from long format to wide format using the <code>pivot_wider()</code> function, this produced a dataset with one row per country or economy and a separate column for each indicator.</p>
+<p><strong>Adding Income Groups</strong></p>
+<p>Income classifications were obtained from the World Bank’s historical classification file because they were not included in the numerical indicators download.</p>
+<p>The two datasets were merged using the three-letter country code as a common identifier through the <code>left_join()</code> function.</p>
+<p>The income-group codes were converted into their full labels:</p>
+<ul>
+<li>L — Low income</li>
+<li>LM — Lower middle income</li>
+<li>UM — Upper middle income</li>
+<li>H — High income</li>
+</ul>
+<p><strong>Reproducibility</strong></p>
+<p>The original downloaded files were preserved without modification. All data preparation steps were performed using R code so that the final dataset could be reproduced from the original sources.</p>
+</section>
+<section id="final-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="final-dataset">Final Dataset</h2>
+<p>The prepared dataset contains <strong>217 observations and 12 variables</strong>, where each observation represents a country or economy in 2022.</p>
+<p>The dataset includes both categorical and numerical variables, such as income group, life expectancy, GDP per capita, and infant mortality.</p>
+<p>Some variables contain missing values, and some numerical measurements have potentially extreme observations. These issues will be investigated in the Data Quality Assessment section before proceeding with statistical analysis.</p>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
+<p>This project focuses on three research questions to investigate the factors associated with infant mortality across countries in 2022.</p>
+<p><strong>RQ1.</strong> Does the mean infant mortality rate differ across the four World Bank income groups?</p>
+<p><strong>RQ2.</strong> What is the relationship between GDP per capita and infant mortality rate across countries?</p>
+<p><strong>RQ3.</strong> Is the number of physicians per 1,000 people associated with infant mortality rate across countries?</p>
+</section>
+</section>
+<section id="dataset-inspection" class="level1">
+<h1>Dataset Inspection</h1>
+<p>Before performing the statistical analysis, we first examine the dataset structure, variable types, and initial observations.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the dataset</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"worldbank_2022.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Dataset dimensions</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 217  12</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variable names</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "country"     "code"        "life_exp"    "infant_mort" "physicians" 
+ [6] "gdp_pc"      "health_exp"  "urban"       "internet"    "gini"       
+[11] "population"  "income"     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variable types</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   217 obs. of  12 variables:
+ $ country    : chr  "Afghanistan" "Albania" "Algeria" "American Samoa" ...
+ $ code       : chr  "AFG" "ALB" "DZA" "ASM" ...
+ $ life_exp   : num  65.6 78.8 76.1 72.8 84 ...
+ $ infant_mort: num  51.6 8.3 20 NA 2.6 33.7 7.4 8.4 9.3 NA ...
+ $ physicians : num  NA NA 1.66 NA 5.16 ...
+ $ gdp_pc     : num  357 7757 4960 18017 42414 ...
+ $ health_exp : num  23.09 7.54 3.63 NA 7.52 ...
+ $ urban      : num  25.4 57.9 74.2 81.8 88.8 ...
+ $ internet   : num  15.9 82.6 74.8 NA 94.1 ...
+ $ gini       : num  NA NA NA NA NA NA NA 40.7 27.9 NA ...
+ $ population : int  40578842 2451636 45477389 48342 79705 35635029 92840 45407904 2969200 107310 ...
+ $ income     : chr  "Low income" "Upper middle income" "Lower middle income" "High income" ...</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First six observations</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         country code life_exp infant_mort physicians     gdp_pc health_exp
+1    Afghanistan  AFG   65.617        51.6         NA   357.2612  23.088169
+2        Albania  ALB   78.769         8.3         NA  7756.9619   7.536462
+3        Algeria  DZA   76.129        20.0      1.660  4960.3033   3.634643
+4 American Samoa  ASM   72.752          NA         NA 18017.4589         NA
+5        Andorra  AND   84.016         2.6      5.157 42414.0590   7.521358
+6         Angola  AGO   64.246        33.7      0.244  3598.5367   2.600410
+     urban internet gini population              income
+1 25.39393 15.86630   NA   40578842          Low income
+2 57.86435 82.61368   NA    2451636 Upper middle income
+3 74.17959 74.78150   NA   45477389 Lower middle income
+4 81.79480       NA   NA      48342         High income
+5 88.75488 94.05170   NA      79705         High income
+6 69.05062 35.83800   NA   35635029 Lower middle income</code></pre>
+</div>
+</div>
+</section>
+<section id="data-quality-assessment" class="level1">
+<h1>Data Quality Assessment</h1>
+<p>Before conducting Exploratory Data Analysis (EDA) and statistical inference, we assess the quality of the dataset. This step is important because missing values, duplicate observations, inconsistent measurements, and outliers may affect the reliability of statistical results.</p>
+<p>We begin by examining missing values and duplicate country records.</p>
+<section id="missing-values" class="level2">
+<h2 class="anchored" data-anchor-id="missing-values">Missing Values</h2>
+<p>Identifying Missing Values helps us determine how much information is available for each variable and whether further data preparation is needed.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count missing values for each variable</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>missing_count <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(data))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate missing percentages</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>missing_percent <span class="ot">&lt;-</span> <span class="fu">round</span>(missing_count <span class="sc">/</span> <span class="fu">nrow</span>(data) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># summary table</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>missing_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">names</span>(data),</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Missing =</span> missing_count,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Percentage =</span> missing_percent,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">NULL</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(missing_summary)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")
+Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Missing</th>
+<th style="text-align: right;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">country</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">code</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">life_exp</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">infant_mort</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">9.68</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">physicians</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">42.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gdp_pc</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3.69</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">health_exp</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">11.52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">urban</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">internet</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">16.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gini</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">66.36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">population</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">income</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.46</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The results show that some variables have missing values. Among the variables used in our research questions, physicians has the most missing values (42.40%), followed by infant mortality (9.68%), GDP per capita (3.69%), and income group (0.46%).</p>
+<p>Other variables, such as the Gini index, also have many missing values, but they are not used in our analysis.</p>
+<p>The missing values, especially in physicians, may affect our results, so we need to consider them during data preparation.</p>
+<section id="investigation-of-missing-data-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="investigation-of-missing-data-patterns">Investigation of Missing Data Patterns</h3>
+<p>We examine missing values in the variables used in our three research questions across income groups. This helps us check whether missingness is concentrated in particular groups.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'dplyr' was built under R version 4.3.3</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>missing_review <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">income_group =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(income),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"Unknown"</span>, <span class="fu">as.character</span>(income))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(income_group) <span class="sc">%&gt;%</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">N =</span> <span class="fu">n</span>(),</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Infant_Missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(infant_mort)),</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Infant_Percent =</span> <span class="fu">round</span>(<span class="fu">mean</span>(<span class="fu">is.na</span>(infant_mort)) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>),</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">GDP_Missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(gdp_pc)),</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">GDP_Percent =</span> <span class="fu">round</span>(<span class="fu">mean</span>(<span class="fu">is.na</span>(gdp_pc)) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>),</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">Physicians_Missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(physicians)),</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">Physicians_Percent =</span> <span class="fu">round</span>(<span class="fu">mean</span>(<span class="fu">is.na</span>(physicians)) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>),</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(missing_review)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 2%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">income_group</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Infant_Missing</th>
+<th style="text-align: right;">Infant_Percent</th>
+<th style="text-align: right;">GDP_Missing</th>
+<th style="text-align: right;">GDP_Percent</th>
+<th style="text-align: right;">Physicians_Missing</th>
+<th style="text-align: right;">Physicians_Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">High income</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">25.61</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3.66</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">46.34</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Low income</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">15.38</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">19.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lower middle income</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">46.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unknown</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Upper middle income</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.85</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">42.59</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The results show that all missing infant mortality values are from high-income countries. GDP per capita has the highest missing percentage among low-income countries, while physicians has substantial missing values across several income groups.</p>
+<p>This suggests that missingness is not evenly distributed across income groups, which may affect our results.</p>
+<p><strong>Data Preparation Decision:</strong></p>
+<p>After examining the missing values, we decided to use complete-case analysis separately for each research question.</p>
+<p>We will keep the original dataset unchanged and avoid replacing missing values with estimated values, as this could affect the statistical results.</p>
+<p>However, missing values are not evenly distributed across income groups. Therefore, our findings may be affected by missing data, and we will consider this limitation when interpreting the results.</p>
+</section>
+</section>
+<section id="duplicate-observations" class="level2">
+<h2 class="anchored" data-anchor-id="duplicate-observations">Duplicate Observations</h2>
+<p>Since each row should represent a unique country or economy, we check for duplicate country codes. Duplicate records could incorrectly give certain countries more weight in the analysis.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check duplicate country codes</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(data<span class="sc">$</span>code))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>The duplicate check returned <strong>0 duplicate country codes</strong>, indicating that each of the 217 countries or economies appears only once in the dataset, no duplicate records need to be removed, and all 217 observations are retained at this stage.</p>
+</section>
+<section id="initial-outlier-detection" class="level2">
+<h2 class="anchored" data-anchor-id="initial-outlier-detection">Initial Outlier Detection</h2>
+<p>We use the interquartile range (IQR) rule to identify potential outliers in the numerical variables relevant to our research questions.</p>
+<p>An observation is flagged when it falls below Q1 - 1.5 × IQR or above Q3 + 1.5 × IQR.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Function to identify potential outliers</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>count_outliers <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  Q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(x, <span class="fl">0.25</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  Q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(x, <span class="fl">0.75</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  IQR_value <span class="ot">&lt;-</span> <span class="fu">IQR</span>(x)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  lower <span class="ot">&lt;-</span> Q1 <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> IQR_value</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  upper <span class="ot">&lt;-</span> Q3 <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> IQR_value</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(x <span class="sc">&lt;</span> lower <span class="sc">|</span> x <span class="sc">&gt;</span> upper)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Count potential outliers</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(data[<span class="fu">c</span>(<span class="st">"infant_mort"</span>, <span class="st">"gdp_pc"</span>, <span class="st">"physicians"</span>)],</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>       count_outliers)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>infant_mort      gdp_pc  physicians 
+          4          16           0 </code></pre>
+</div>
+</div>
+<p>Using the IQR method, we found 4 potential outliers in infant mortality and 16 in GDP per capita. No outliers were found in the physicians variable.</p>
+<p>We will investigate these outliers before deciding how to handle them.</p>
+</section>
+<section id="investigation-of-potential-outliers" class="level2">
+<h2 class="anchored" data-anchor-id="investigation-of-potential-outliers">Investigation of Potential Outliers</h2>
+<p>After identifying the number of potential outliers, we examine the corresponding countries and their values. This helps determine whether the extreme observations are plausible or require further investigation.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Function to identify countries with outliers</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>find_outliers <span class="ot">&lt;-</span> <span class="cf">function</span>(var_name) {</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> data[[var_name]]</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  Q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(x, <span class="fl">0.25</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  Q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(x, <span class="fl">0.75</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  IQR_value <span class="ot">&lt;-</span> <span class="fu">IQR</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  lower <span class="ot">&lt;-</span> Q1 <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> IQR_value</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  upper <span class="ot">&lt;-</span> Q3 <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> IQR_value</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  outlier_rows <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(x) <span class="sc">&amp;</span> (x <span class="sc">&lt;</span> lower <span class="sc">|</span> x <span class="sc">&gt;</span> upper)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  result <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">Country =</span> data<span class="sc">$</span>country[outlier_rows],</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">Value =</span> x[outlier_rows]</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>  result[<span class="fu">order</span>(result<span class="sc">$</span>Value), ]</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify outlier countries</span></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a><span class="fu">find_outliers</span>(<span class="st">"infant_mort"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   Country Value
+2                  Nigeria  70.2
+4              South Sudan  71.9
+3       Somalia, Fed. Rep.  89.2
+1 Central African Republic 206.8</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">find_outliers</span>(<span class="st">"gdp_pc"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Country     Value
+5    Faroe Islands  67069.40
+3  Channel Islands  67627.14
+4          Denmark  67781.09
+6          Iceland  76376.96
+16   United States  78008.69
+8      Isle of Man  88328.55
+13           Qatar  88701.46
+14       Singapore  91227.70
+2   Cayman Islands  92937.88
+15     Switzerland  97809.10
+7          Ireland 105190.69
+12          Norway 113122.13
+1          Bermuda 119969.17
+10      Luxembourg 123719.66
+9    Liechtenstein 188055.00
+11          Monaco 226052.06</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">find_outliers</span>(<span class="st">"physicians"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] Country Value  
+&lt;0 rows&gt; (or 0-length row.names)</code></pre>
+</div>
+</div>
+<p>The results show 4 potential outliers in infant mortality and 16 in GDP per capita, while no outliers were found in physicians.</p>
+<p>The Central African Republic has the highest infant mortality rate (206.8). The GDP per capita outliers are mainly high-income countries and economies.</p>
+<p>We will keep these observations for now because they may represent real differences between countries. However, we need to investigate their values and consider their effect on our analysis.</p>
+</section>
+</section>
+<section id="data-cleaning-and-preparation" class="level1">
+<h1>Data Cleaning and Preparation</h1>
+<p>Before starting the analysis, We check for invalid values in infant mortality, GDP per capita, and the number of physicians. We also identify countries with missing income group information.</p>
+<section id="checking-invalid-values" class="level2">
+<h2 class="anchored" data-anchor-id="checking-invalid-values">Checking Invalid Values</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check invalid numerical values</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(data<span class="sc">$</span>infant_mort <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> data<span class="sc">$</span>infant_mort <span class="sc">&gt;</span> <span class="dv">1000</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(data<span class="sc">$</span>gdp_pc <span class="sc">&lt;=</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(data<span class="sc">$</span>physicians <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the country with missing income group</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>data[<span class="fu">is.na</span>(data<span class="sc">$</span>income), <span class="fu">c</span>(<span class="st">"country"</span>, <span class="st">"code"</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          country code
+211 Venezuela, RB  VEN</code></pre>
+</div>
+</div>
+<section id="interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
+<p>The results show no invalid values in infant mortality, GDP per capita, or physicians based on our checks.</p>
+<p>Venezuela is the only country with a missing income group. We will keep it in the original dataset but exclude it from RQ1 because income group is required for that analysis.</p>
+</section>
+</section>
+<section id="handling-missing-values" class="level2">
+<h2 class="anchored" data-anchor-id="handling-missing-values">Handling Missing Values</h2>
+<p>Since each research question uses different variables, we use complete observations for the variables required in each question. This allows us to keep as much available data as possible.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep the original dataset</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>data_clean <span class="ot">&lt;-</span> data</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Q1: Income group and infant mortality</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>q1_data <span class="ot">&lt;-</span> data_clean[</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete.cases</span>(data_clean[, <span class="fu">c</span>(<span class="st">"income"</span>, <span class="st">"infant_mort"</span>)]), ]</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Order the income groups</span></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>q1_data<span class="sc">$</span>income <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  q1_data<span class="sc">$</span>income,</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Low income"</span>, <span class="st">"Lower middle income"</span>,</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Upper middle income"</span>, <span class="st">"High income"</span>)</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Q2: GDP per capita and infant mortality</span></span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>q2_data <span class="ot">&lt;-</span> data_clean[</span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete.cases</span>(data_clean[, <span class="fu">c</span>(<span class="st">"gdp_pc"</span>, <span class="st">"infant_mort"</span>)]), ]</span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Q3: Physicians and infant mortality</span></span>
+<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>q3_data <span class="ot">&lt;-</span> data_clean[</span>
+<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete.cases</span>(data_clean[, <span class="fu">c</span>(<span class="st">"physicians"</span>, <span class="st">"infant_mort"</span>)]), ]</span>
+<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary of available observations</span></span>
+<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a>sample_sizes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-25"><a href="#cb37-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">Question =</span> <span class="fu">c</span>(<span class="st">"Q1"</span>, <span class="st">"Q2"</span>, <span class="st">"Q3"</span>),</span>
+<span id="cb37-26"><a href="#cb37-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">Observations =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(q1_data),</span>
+<span id="cb37-27"><a href="#cb37-27" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">nrow</span>(q2_data),</span>
+<span id="cb37-28"><a href="#cb37-28" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">nrow</span>(q3_data))</span>
+<span id="cb37-29"><a href="#cb37-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-30"><a href="#cb37-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-31"><a href="#cb37-31" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(sample_sizes)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")
+Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: right;">Observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Q1</td>
+<td style="text-align: right;">195</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q2</td>
+<td style="text-align: right;">190</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q3</td>
+<td style="text-align: right;">125</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>After handling missing values, we have 195 observations for Q1, 190 for Q2, and 125 for Q3.</p>
+<p>We removed observations with missing values separately for each question to avoid unnecessary data loss. However, missing values are not evenly distributed across income groups, which may introduce bias into our results, especially in Q3.</p>
+</section>
+<section id="overall-exploratory-data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="overall-exploratory-data-analysis">Overall Exploratory Data Analysis</h2>
+<p>Before examining the research questions, we explore the overall distribution of infant mortality across countries in 2022.</p>
+<section id="distribution-of-infant-mortality" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-infant-mortality">Distribution of Infant Mortality</h3>
+<p>We use a histogram to examine the distribution of infant mortality and identify possible skewness and extreme observations.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data[<span class="sc">!</span><span class="fu">is.na</span>(data<span class="sc">$</span>infant_mort), ],</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> infant_mort)) <span class="sc">+</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">30</span>,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of Infant Mortality (2022)"</span>,</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Infant Mortality (per 1,000 Live Births)"</span>,</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Countries"</span></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Project_1_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The histogram shows that infant mortality in 2022 is strongly right-skewed. Most countries have relatively low infant mortality rates, while fewer countries have much higher rates.</p>
+<p>We also observe an extreme value of approximately 206.8 deaths per 1,000 live births. This indicates that infant mortality varies considerably across countries.</p>
+<p>Overall, the distribution appears non-normal, which is important to consider when selecting statistical methods.</p>
+</section>
+</section>
+</section>
+<section id="rq1-infant-mortality-across-income-groups" class="level1">
+<h1>RQ1: Infant Mortality Across Income Groups</h1>
+<section id="exploratory-data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
+<p>We first examine infant mortality across the four income groups using descriptive statistics and visualizations.</p>
+<section id="descriptive-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="descriptive-statistics">Descriptive Statistics</h3>
+<p>We calculate the mean, median, standard deviation, minimum, and maximum infant mortality rate for each income group.</p>
+<p>These statistics help us compare infant mortality rates and their variability across the four groups.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Descriptive statistics</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>q1_summary <span class="ot">&lt;-</span> q1_data <span class="sc">%&gt;%</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(income) <span class="sc">%&gt;%</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">N =</span> <span class="fu">n</span>(),</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mean =</span> <span class="fu">round</span>(<span class="fu">mean</span>(infant_mort), <span class="dv">2</span>),</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Median =</span> <span class="fu">round</span>(<span class="fu">median</span>(infant_mort), <span class="dv">2</span>),</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">SD =</span> <span class="fu">round</span>(<span class="fu">sd</span>(infant_mort), <span class="dv">2</span>),</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">Minimum =</span> <span class="fu">round</span>(<span class="fu">min</span>(infant_mort), <span class="dv">2</span>),</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">Maximum =</span> <span class="fu">round</span>(<span class="fu">max</span>(infant_mort), <span class="dv">2</span>),</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(q1_summary)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")
+Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">income</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Low income</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">51.99</td>
+<td style="text-align: right;">45.3</td>
+<td style="text-align: right;">35.68</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">206.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lower middle income</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">27.82</td>
+<td style="text-align: right;">24.4</td>
+<td style="text-align: right;">15.77</td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">70.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Upper middle income</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">14.42</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">50.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High income</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">5.21</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">4.38</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">24.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The results show that mean infant mortality decreases as income level increases. Low-income countries have the highest mean infant mortality rate (51.99), while high-income countries have the lowest (5.21).</p>
+<p>The standard deviation is also highest in low-income countries, showing greater variability. The difference between the mean and median in this group suggests that extreme values may affect the average.</p>
+<p>However, 21 high-income countries have missing infant mortality values, which may affect the comparison between income groups.</p>
+</section>
+<section id="boxplot-of-infant-mortality-by-income-group." class="level3">
+<h3 class="anchored" data-anchor-id="boxplot-of-infant-mortality-by-income-group.">Boxplot of Infant Mortality by Income Group.</h3>
+<p>We use a boxplot to compare the distribution of infant mortality across the four income groups. This graph helps us identify differences in medians, variability, and potential outliers.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(q1_data, <span class="fu">aes</span>(<span class="at">x =</span> income, <span class="at">y =</span> infant_mort,</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">fill =</span> income)) <span class="sc">+</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">outlier.color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Infant Mortality by Income Group (2022)"</span>,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Income Group"</span>,</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Infant Mortality (per 1,000 live births)"</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">20</span>, <span class="at">hjust =</span> <span class="dv">1</span>)</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Project_1_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The boxplot shows that infant mortality tends to decrease as income level increases. Low-income countries have the highest median infant mortality, while high-income countries have the lowest.</p>
+<p>Low-income countries also show greater variability. Several potential outliers appear in the groups, including an extreme value in the low-income group.</p>
+</section>
+</section>
+<section id="statistical-inference" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-inference">Statistical Inference</h2>
+<section id="differences-in-mean-infant-mortality-across-income-groups" class="level3">
+<h3 class="anchored" data-anchor-id="differences-in-mean-infant-mortality-across-income-groups">Differences in Mean Infant Mortality Across Income Groups</h3>
+<p>We want to test whether mean infant mortality differs significantly across the four income groups.</p>
+</section>
+<section id="hypotheses" class="level3">
+<h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
+<p><span class="math display">\[
+H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4
+\]</span></p>
+<p><span class="math display">\[
+H_1: \text{At least one population mean infant mortality rate differs.}
+\]</span></p>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(\mu_1\)</span>: Mean infant mortality rate for low-income countries.</li>
+<li><span class="math inline">\(\mu_2\)</span>: Mean infant mortality rate for lower-middle-income countries.</li>
+<li><span class="math inline">\(\mu_3\)</span>: Mean infant mortality rate for upper-middle-income countries.</li>
+<li><span class="math inline">\(\mu_4\)</span>: Mean infant mortality rate for high-income countries.</li>
+</ul>
+<p>We use a significance level of <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<p>Before choosing a statistical test, we check the assumptions of normality and equal variances.</p>
+</section>
+<section id="checking-normality" class="level3">
+<h3 class="anchored" data-anchor-id="checking-normality">Checking Normality</h3>
+<p>We use the Shapiro-Wilk test to check whether infant mortality is normally distributed within each income group.</p>
+<p><strong>Hypotheses:</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: Infant mortality is normally distributed within the group.</li>
+<li><span class="math inline">\(H_1\)</span>: Infant mortality is not normally distributed within the group.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">by</span>(q1_data<span class="sc">$</span>infant_mort, q1_data<span class="sc">$</span>income, shapiro.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>q1_data$income: Low income
+
+    Shapiro-Wilk normality test
+
+data:  dd[x, ]
+W = 0.64078, p-value = 9.045e-07
+
+------------------------------------------------------------ 
+q1_data$income: Lower middle income
+
+    Shapiro-Wilk normality test
+
+data:  dd[x, ]
+W = 0.92382, p-value = 0.002091
+
+------------------------------------------------------------ 
+q1_data$income: Upper middle income
+
+    Shapiro-Wilk normality test
+
+data:  dd[x, ]
+W = 0.87171, p-value = 3.437e-05
+
+------------------------------------------------------------ 
+q1_data$income: High income
+
+    Shapiro-Wilk normality test
+
+data:  dd[x, ]
+W = 0.73043, p-value = 2.928e-09</code></pre>
+</div>
+</div>
+<p>The Shapiro-Wilk test shows that all four income groups have p-values less than 0.05. Therefore, we reject the null hypothesis of normality for all groups.</p>
+<p>This gives evidence that infant mortality is not normally distributed within the income groups, so the normality assumption is not satisfied.</p>
+</section>
+<section id="checking-equality-of-variances" class="level3">
+<h3 class="anchored" data-anchor-id="checking-equality-of-variances">Checking Equality of Variances</h3>
+<p>We use the Fligner-Killeen test to check whether infant mortality has equal variances across the four income groups.</p>
+<p><strong>Hypotheses:</strong></p>
+<p><span class="math display">\[
+H_0: \sigma_1^2 = \sigma_2^2 = \sigma_3^2 = \sigma_4^2
+\]</span></p>
+<p><span class="math display">\[
+H_1: \text{At least one variance differs.}
+\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fligner.test</span>(infant_mort <span class="sc">~</span> income, <span class="at">data =</span> q1_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Fligner-Killeen test of homogeneity of variances
+
+data:  infant_mort by income
+Fligner-Killeen:med chi-squared = 58.421, df = 3, p-value = 1.278e-12</code></pre>
+</div>
+</div>
+<p>The Fligner-Killeen test gives a chi-squared statistic of 58.421 and a p-value less than 0.05. Therefore, we reject the null hypothesis.</p>
+<p>This provides evidence that the variances of infant mortality differ significantly across the four income groups.</p>
+</section>
+<section id="welch-anova" class="level3">
+<h3 class="anchored" data-anchor-id="welch-anova">Welch ANOVA</h3>
+<p>We use Welch ANOVA to compare mean infant mortality across the four income groups because the equal variance assumption is not satisfied. However, the data are also not normally distributed, so we interpret the results with caution.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(infant_mort <span class="sc">~</span> income, <span class="at">data =</span> q1_data,</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  infant_mort and income
+F = 56.222, num df = 3.00, denom df = 70.26, p-value &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Welch ANOVA gives an F-statistic of 56.222 and a p-value less than 0.001. Since the p-value is less than 0.05, we reject the null hypothesis.</p>
+<p>This provides evidence that at least one income group has a significantly different mean infant mortality rate.</p>
+<p>However, Welch ANOVA does not tell us which specific income groups differ. Therefore, we perform post-hoc comparisons to identify these differences.</p>
+</section>
+<section id="sensitivity-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="sensitivity-analysis">Sensitivity Analysis</h3>
+<p>We repeat Welch ANOVA after temporarily excluding the highest infant mortality observation to check whether it strongly affects our conclusion.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>q1_sensitivity <span class="ot">&lt;-</span> q1_data[<span class="sc">-</span><span class="fu">which.max</span>(q1_data<span class="sc">$</span>infant_mort), ]</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(infant_mort <span class="sc">~</span> income,</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> q1_sensitivity,</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  infant_mort and income
+F = 83.527, num df = 3.000, denom df = 69.775, p-value &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>After excluding the highest infant mortality observation, the Welch ANOVA remains significant (F = 83.527, p &lt; 0.05).</p>
+<p>This shows that our conclusion does not change when the extreme observation is excluded. However, the non-normality of the data is still a limitation.</p>
+</section>
+<section id="post-hoc-comparisons" class="level3">
+<h3 class="anchored" data-anchor-id="post-hoc-comparisons">Post-Hoc Comparisons</h3>
+<p>We use pairwise Welch t-tests because the income groups have unequal variances. Since we perform six pairwise comparisons, we apply Holm adjustment to control the risk of Type I errors (false positives). This allows us to identify which income groups have significantly different mean infant mortality rates.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(q1_data<span class="sc">$</span>infant_mort,</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>                q1_data<span class="sc">$</span>income,</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">pool.sd =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">"holm"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using t tests with non-pooled SD 
+
+data:  q1_data$infant_mort and q1_data$income 
+
+                    Low income Lower middle income Upper middle income
+Lower middle income 0.0025     -                   -                  
+Upper middle income 3.0e-05    2.8e-06             -                  
+High income         2.1e-06    5.9e-14             1.3e-07            
+
+P value adjustment method: holm </code></pre>
+</div>
+</div>
+<p>The pairwise Welch t-tests with Holm adjustment show significant differences in mean infant mortality for all six comparisons between income groups (all adjusted p-values &lt; 0.05).</p>
+<p>Based on the descriptive statistics, low-income countries have the highest mean infant mortality, while high-income countries have the lowest.</p>
+</section>
+<section id="confidence-intervals-for-pairwise-mean-differences" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-intervals-for-pairwise-mean-differences">Confidence Intervals for Pairwise Mean Differences</h3>
+<p>In addition to the Holm-adjusted p-values, we calculate Bonferroni-adjusted Welch confidence intervals for the six pairwise comparisons.</p>
+<p>These intervals help us estimate the size and direction of the differences between income groups while accounting for multiple comparisons.</p>
+</section>
+<section id="calculating-the-bonferroni-adjusted-confidence-level" class="level3">
+<h3 class="anchored" data-anchor-id="calculating-the-bonferroni-adjusted-confidence-level">Calculating the Bonferroni-Adjusted Confidence Level</h3>
+<p>We use a 95% overall confidence level, with a significance level of <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<p>Since we have four income groups, the total number of pairwise comparisons is:</p>
+<p><span class="math display">\[
+m = \frac{4(4-1)}{2} = 6
+\]</span></p>
+<p>To control the family-wise error rate, we apply the Bonferroni adjustment by dividing the significance level by the number of comparisons:</p>
+<p><span class="math display">\[
+\alpha^* = \frac{\alpha}{m}
+= \frac{0.05}{6}
+= 0.008333
+\]</span></p>
+<p>Therefore, the confidence level for each individual comparison is:</p>
+<p><span class="math display">\[
+\begin{aligned}
+CL &amp;= 1-\alpha^* \\
+   &amp;= 1-0.008333 \\
+   &amp;= 0.991667 \\
+   &amp;\approx 99.17\%
+\end{aligned}
+\]</span></p>
+<p>Thus, we use approximately 99.17% confidence intervals for each pairwise Welch comparison to maintain an overall family-wise confidence level of at least 95%.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bonferroni-adjusted Welch confidence intervals</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">levels</span>(<span class="fu">droplevels</span>(q1_data<span class="sc">$</span>income))</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">combn</span>(groups, <span class="dv">2</span>, <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">lapply</span>(pairs, <span class="cf">function</span>(pair) {</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> q1_data<span class="sc">$</span>infant_mort[</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>    q1_data<span class="sc">$</span>income <span class="sc">==</span> pair[<span class="dv">1</span>]</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> q1_data<span class="sc">$</span>infant_mort[</span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>    q1_data<span class="sc">$</span>income <span class="sc">==</span> pair[<span class="dv">2</span>]</span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a>  test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(</span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a>    x, y,</span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">var.equal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.level =</span> <span class="dv">1</span> <span class="sc">-</span> alpha <span class="sc">/</span> <span class="fu">length</span>(pairs)</span>
+<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb53-24"><a href="#cb53-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-25"><a href="#cb53-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb53-26"><a href="#cb53-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">Comparison =</span> <span class="fu">paste</span>(pair[<span class="dv">1</span>], <span class="st">"vs"</span>, pair[<span class="dv">2</span>]),</span>
+<span id="cb53-27"><a href="#cb53-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mean_Difference =</span> <span class="fu">unname</span>(test<span class="sc">$</span>estimate[<span class="dv">1</span>] <span class="sc">-</span></span>
+<span id="cb53-28"><a href="#cb53-28" aria-hidden="true" tabindex="-1"></a>                             test<span class="sc">$</span>estimate[<span class="dv">2</span>]),</span>
+<span id="cb53-29"><a href="#cb53-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">Lower_CI =</span> test<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
+<span id="cb53-30"><a href="#cb53-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">Upper_CI =</span> test<span class="sc">$</span>conf.int[<span class="dv">2</span>],</span>
+<span id="cb53-31"><a href="#cb53-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_value =</span> test<span class="sc">$</span>p.value</span>
+<span id="cb53-32"><a href="#cb53-32" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb53-33"><a href="#cb53-33" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb53-34"><a href="#cb53-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-35"><a href="#cb53-35" aria-hidden="true" tabindex="-1"></a>ci_results <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, results)</span>
+<span id="cb53-36"><a href="#cb53-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-37"><a href="#cb53-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply Holm adjustment to the six p-values</span></span>
+<span id="cb53-38"><a href="#cb53-38" aria-hidden="true" tabindex="-1"></a>ci_results<span class="sc">$</span>Holm_Adjusted_p <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(</span>
+<span id="cb53-39"><a href="#cb53-39" aria-hidden="true" tabindex="-1"></a>  ci_results<span class="sc">$</span>p_value,</span>
+<span id="cb53-40"><a href="#cb53-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"holm"</span></span>
+<span id="cb53-41"><a href="#cb53-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb53-42"><a href="#cb53-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-43"><a href="#cb53-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the final comparison table</span></span>
+<span id="cb53-44"><a href="#cb53-44" aria-hidden="true" tabindex="-1"></a>ci_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb53-45"><a href="#cb53-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">Comparison =</span> ci_results<span class="sc">$</span>Comparison,</span>
+<span id="cb53-46"><a href="#cb53-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">Mean_Difference =</span> <span class="fu">round</span>(ci_results<span class="sc">$</span>Mean_Difference, <span class="dv">2</span>),</span>
+<span id="cb53-47"><a href="#cb53-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">Lower_CI =</span> <span class="fu">round</span>(ci_results<span class="sc">$</span>Lower_CI, <span class="dv">2</span>),</span>
+<span id="cb53-48"><a href="#cb53-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">Upper_CI =</span> <span class="fu">round</span>(ci_results<span class="sc">$</span>Upper_CI, <span class="dv">2</span>),</span>
+<span id="cb53-49"><a href="#cb53-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">Holm_Adjusted_p =</span> <span class="fu">signif</span>(</span>
+<span id="cb53-50"><a href="#cb53-50" aria-hidden="true" tabindex="-1"></a>    ci_results<span class="sc">$</span>Holm_Adjusted_p, <span class="dv">3</span></span>
+<span id="cb53-51"><a href="#cb53-51" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb53-52"><a href="#cb53-52" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb53-53"><a href="#cb53-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-54"><a href="#cb53-54" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb53-55"><a href="#cb53-55" aria-hidden="true" tabindex="-1"></a>  ci_table,</span>
+<span id="cb53-56"><a href="#cb53-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb53-57"><a href="#cb53-57" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Pairwise Welch Mean Differences with Bonferroni Confidence Intervals"</span></span>
+<span id="cb53-58"><a href="#cb53-58" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")
+Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Pairwise Welch Mean Differences with Bonferroni Confidence Intervals</caption>
+<colgroup>
+<col style="width: 46%">
+<col style="width: 17%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Mean_Difference</th>
+<th style="text-align: right;">Lower_CI</th>
+<th style="text-align: right;">Upper_CI</th>
+<th style="text-align: right;">Holm_Adjusted_p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Low income vs Lower middle income</td>
+<td style="text-align: right;">24.17</td>
+<td style="text-align: right;">3.48</td>
+<td style="text-align: right;">44.85</td>
+<td style="text-align: right;">2.50e-03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Low income vs Upper middle income</td>
+<td style="text-align: right;">37.57</td>
+<td style="text-align: right;">17.27</td>
+<td style="text-align: right;">57.87</td>
+<td style="text-align: right;">2.98e-05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Low income vs High income</td>
+<td style="text-align: right;">46.78</td>
+<td style="text-align: right;">26.69</td>
+<td style="text-align: right;">66.87</td>
+<td style="text-align: right;">2.10e-06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lower middle income vs Upper middle income</td>
+<td style="text-align: right;">13.40</td>
+<td style="text-align: right;">6.54</td>
+<td style="text-align: right;">20.26</td>
+<td style="text-align: right;">2.80e-06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lower middle income vs High income</td>
+<td style="text-align: right;">22.61</td>
+<td style="text-align: right;">16.56</td>
+<td style="text-align: right;">28.66</td>
+<td style="text-align: right;">0.00e+00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Upper middle income vs High income</td>
+<td style="text-align: right;">9.21</td>
+<td style="text-align: right;">5.21</td>
+<td style="text-align: right;">13.21</td>
+<td style="text-align: right;">1.00e-07</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The Bonferroni-adjusted Welch confidence intervals show that all six pairwise mean differences are statistically significant, as none of the confidence intervals include zero.</p>
+<p>The largest estimated difference is between low-income and high-income countries, with a mean difference of 46.78 deaths per 1,000 live births and a confidence interval of [26.69, 66.87].</p>
+<p>All mean differences are positive in the reported comparison order, indicating that lower-income groups have higher mean infant mortality rates than higher-income groups.</p>
+<p>These results support our previous post-hoc findings and provide additional information about the magnitude and uncertainty of the differences between income groups.</p>
+</section>
+<section id="conclusion-for-q1" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion-for-q1">Conclusion for Q1</h3>
+<p>The results show that mean infant mortality differs significantly across the four income groups in 2022 (Welch ANOVA, p &lt; 0.001). The post-hoc comparisons also show significant differences between all six pairs of income groups.</p>
+<p>Based on the descriptive statistics, mean infant mortality decreases as income level increases, with low-income countries having the highest mean (51.99) and high-income countries having the lowest (5.21).</p>
+<p>The sensitivity analysis supports this finding, as the overall result remains significant after excluding the highest observation.</p>
+<p>However, strong non-normality and missing infant mortality values in the high-income group are important limitations when interpreting these results.</p>
+</section>
+</section>
+</section>
+<section id="rq2-gdp-per-capita-and-infant-mortality" class="level1">
+<h1>RQ2: GDP per Capita and Infant Mortality</h1>
+<section id="exploratory-data-analysis-1" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis-1">Exploratory Data Analysis</h2>
+<p>We examine the relationship between GDP per capita and infant mortality across countries in 2022 using descriptive statistics and visualizations.</p>
+<p>Our goal is to understand whether countries with higher GDP per capita tend to have lower infant mortality rates.</p>
+<section id="descriptive-statistics-1" class="level3">
+<h3 class="anchored" data-anchor-id="descriptive-statistics-1">Descriptive Statistics</h3>
+<p>We calculate descriptive statistics for GDP per capita and infant mortality to understand their distributions and variability before examining the relationship between them.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Descriptive statistics for Q2</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>q2_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">"GDP per capita"</span>, <span class="st">"Infant mortality"</span>),</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(q2_data),</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Mean =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q2_data[<span class="fu">c</span>(<span class="st">"gdp_pc"</span>, <span class="st">"infant_mort"</span>)], mean), <span class="dv">2</span>),</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Median =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q2_data[<span class="fu">c</span>(<span class="st">"gdp_pc"</span>, <span class="st">"infant_mort"</span>)], median), <span class="dv">2</span>),</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q2_data[<span class="fu">c</span>(<span class="st">"gdp_pc"</span>, <span class="st">"infant_mort"</span>)], sd), <span class="dv">2</span>),</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Minimum =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q2_data[<span class="fu">c</span>(<span class="st">"gdp_pc"</span>, <span class="st">"infant_mort"</span>)], min), <span class="dv">2</span>),</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Maximum =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q2_data[<span class="fu">c</span>(<span class="st">"gdp_pc"</span>, <span class="st">"infant_mort"</span>)], max), <span class="dv">2</span>)</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(q2_summary, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")
+Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">GDP per capita</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">17684.19</td>
+<td style="text-align: right;">6553.11</td>
+<td style="text-align: right;">27586.77</td>
+<td style="text-align: right;">301.83</td>
+<td style="text-align: right;">226052.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Infant mortality</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">20.03</td>
+<td style="text-align: right;">12.85</td>
+<td style="text-align: right;">22.20</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">206.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The results show that GDP per capita and infant mortality have means higher than their medians, suggesting right-skewed distributions.</p>
+<p>Both variables also show high variability, with some countries having extremely high values.</p>
+</section>
+<section id="scatterplot-of-gdp-per-capita-and-infant-mortality" class="level3">
+<h3 class="anchored" data-anchor-id="scatterplot-of-gdp-per-capita-and-infant-mortality">Scatterplot of GDP per Capita and Infant Mortality</h3>
+<p>We use a scatterplot to examine the relationship between GDP per capita and infant mortality. A logarithmic scale is used for GDP per capita because its values vary greatly across countries.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(q2_data, <span class="fu">aes</span>(<span class="at">x =</span> gdp_pc, <span class="at">y =</span> infant_mort)) <span class="sc">+</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"GDP per Capita and Infant Mortality (2022)"</span>,</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"GDP per Capita (Log Scale)"</span>,</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Infant Mortality (per 1,000 Live Births)"</span></span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Project_1_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The scatterplot shows a negative relationship between GDP per capita and infant mortality. Countries with higher GDP per capita tend to have lower infant mortality rates.</p>
+<p>Each blue point represents one country, while the red curve shows the general pattern of the relationship. We used a logarithmic scale because GDP per capita varies greatly between countries. This makes the scatterplot easier to read and helps us see the relationship more clearly.</p>
+<p>The relationship appears nonlinear, with infant mortality decreasing more sharply at lower GDP levels. Some extreme observations are also present, especially among countries with lower GDP per capita.</p>
+</section>
+</section>
+<section id="statistical-inference-1" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-inference-1">Statistical Inference</h2>
+<section id="relationship-between-gdp-per-capita-and-infant-mortality" class="level3">
+<h3 class="anchored" data-anchor-id="relationship-between-gdp-per-capita-and-infant-mortality">Relationship Between GDP per Capita and Infant Mortality</h3>
+<p>We use Spearman’s rank correlation to examine the relationship between GDP per capita and infant mortality because the scatterplot shows a nonlinear, decreasing pattern with extreme observations.</p>
+</section>
+<section id="hypotheses-1" class="level3">
+<h3 class="anchored" data-anchor-id="hypotheses-1">Hypotheses</h3>
+<p><span class="math display">\[
+H_0: \rho_s = 0
+\]</span></p>
+<p><span class="math display">\[
+H_1: \rho_s \neq 0
+\]</span></p>
+<p>Where <span class="math inline">\(\rho_s\)</span> represents the population Spearman rank correlation coefficient.</p>
+<p>We use a significance level of <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+</section>
+<section id="spearman-correlation-test" class="level3">
+<h3 class="anchored" data-anchor-id="spearman-correlation-test">Spearman Correlation Test</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(q2_data<span class="sc">$</span>gdp_pc,</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>         q2_data<span class="sc">$</span>infant_mort,</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  q2_data$gdp_pc and q2_data$infant_mort
+S = 2119126, p-value &lt; 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.8537845 </code></pre>
+</div>
+</div>
+<p>Spearman’s correlation coefficient is -0.854, with a p-value less than 0.05. Therefore, we reject the null hypothesis.</p>
+<p>This indicates a strong, statistically significant negative relationship between GDP per capita and infant mortality. Countries with higher GDP per capita tend to have lower infant mortality rates.</p>
+<p><strong>However, correlation does not imply causation.</strong></p>
+</section>
+<section id="sensitivity-analysis-1" class="level3">
+<h3 class="anchored" data-anchor-id="sensitivity-analysis-1">Sensitivity Analysis</h3>
+<p>We repeat Spearman’s correlation test after temporarily excluding the highest infant mortality observation to check whether it affects our conclusion.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>q2_sensitivity <span class="ot">&lt;-</span> q2_data[<span class="sc">-</span><span class="fu">which.max</span>(q2_data<span class="sc">$</span>infant_mort), ]</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(q2_sensitivity<span class="sc">$</span>gdp_pc,</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>         q2_sensitivity<span class="sc">$</span>infant_mort,</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  q2_sensitivity$gdp_pc and q2_sensitivity$infant_mort
+S = 2083322, p-value &lt; 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.8515454 </code></pre>
+</div>
+</div>
+</section>
+<section id="interpretation-1" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-1">Interpretation</h3>
+<p>After excluding the highest infant mortality observation, Spearman’s correlation remains strong and negative (rho = -0.852, p &lt; 0.05).</p>
+<p>The result is very similar to the original correlation (-0.854), suggesting that the extreme observation has little effect on our conclusion.</p>
+</section>
+<section id="conclusion-for-q2" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion-for-q2">Conclusion for Q2</h3>
+<p>The results show a strong, statistically significant negative relationship between GDP per capita and infant mortality in 2022.</p>
+<p>Countries with higher GDP per capita tend to have lower infant mortality rates. The sensitivity analysis supports this finding.</p>
+<p>However, missing values may affect the results, and correlation does not imply causation.</p>
+</section>
+</section>
+</section>
+<section id="rq3-physicians-and-infant-mortality" class="level1">
+<h1>RQ3: Physicians and Infant Mortality</h1>
+<section id="exploratory-data-analysis-2" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis-2">Exploratory Data Analysis</h2>
+<p>We examine the relationship between the number of physicians per 1,000 people and infant mortality across countries in 2022.</p>
+<p>Our goal is to investigate whether countries with more physicians tend to have lower infant mortality rates.</p>
+<section id="descriptive-statistics-2" class="level3">
+<h3 class="anchored" data-anchor-id="descriptive-statistics-2">Descriptive Statistics</h3>
+<p>We calculate the mean, median, standard deviation, minimum, and maximum for physicians and infant mortality.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Descriptive statistics for Q3</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>q3_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">"Physicians"</span>, <span class="st">"Infant mortality"</span>),</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(q3_data),</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Mean =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q3_data[<span class="fu">c</span>(<span class="st">"physicians"</span>, <span class="st">"infant_mort"</span>)], mean), <span class="dv">2</span>),</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Median =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q3_data[<span class="fu">c</span>(<span class="st">"physicians"</span>, <span class="st">"infant_mort"</span>)], median), <span class="dv">2</span>),</span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q3_data[<span class="fu">c</span>(<span class="st">"physicians"</span>, <span class="st">"infant_mort"</span>)], sd), <span class="dv">2</span>),</span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Minimum =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q3_data[<span class="fu">c</span>(<span class="st">"physicians"</span>, <span class="st">"infant_mort"</span>)], min), <span class="dv">2</span>),</span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Maximum =</span> <span class="fu">round</span>(<span class="fu">sapply</span>(q3_data[<span class="fu">c</span>(<span class="st">"physicians"</span>, <span class="st">"infant_mort"</span>)], max), <span class="dv">2</span>)</span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(q3_summary, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")
+Warning: 'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated")</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Physicians</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">2.24</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">6.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Infant mortality</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">22.22</td>
+<td style="text-align: right;">12.60</td>
+<td style="text-align: right;">25.65</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">206.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The results show that countries have an average of 2.18 physicians per 1,000 people and an average infant mortality rate of 22.22 deaths per 1,000 live births.</p>
+<p>Infant mortality has a much higher mean than median, suggesting a right-skewed distribution with some extreme values. Both variables show variation across countries.</p>
+</section>
+<section id="scatterplot-of-physicians-and-infant-mortality" class="level3">
+<h3 class="anchored" data-anchor-id="scatterplot-of-physicians-and-infant-mortality">Scatterplot of Physicians and Infant Mortality</h3>
+<p>We use a scatterplot to examine the direction and shape of the relationship between physicians and infant mortality and identify possible extreme observations. Each blue point represents a country, while the red curve shows the general pattern of the relationship.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(q3_data, <span class="fu">aes</span>(<span class="at">x =</span> physicians, <span class="at">y =</span> infant_mort)) <span class="sc">+</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Physicians and Infant Mortality (2022)"</span>,</span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Physicians (per 1,000 People)"</span>,</span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Infant Mortality (per 1,000 Live Births)"</span></span>
+<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Project_1_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The scatterplot shows a negative relationship between the number of physicians and infant mortality. Countries with more physicians tend to have lower infant mortality rates.</p>
+<p>The relationship appears nonlinear, with a sharp decrease at lower physician levels and a flatter pattern at higher levels. We also observe an extreme infant mortality value among countries with very few physicians.</p>
+<p>However, many countries have missing physician data, so this relationship may not fully represent all countries.</p>
+</section>
+</section>
+<section id="statistical-inference-2" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-inference-2">Statistical Inference</h2>
+<section id="relationship-between-physicians-and-infant-mortality" class="level3">
+<h3 class="anchored" data-anchor-id="relationship-between-physicians-and-infant-mortality">Relationship Between Physicians and Infant Mortality</h3>
+<p>We use Spearman’s rank correlation to examine the relationship between physicians and infant mortality because the scatterplot suggests a nonlinear relationship with an extreme observation.</p>
+</section>
+<section id="hypotheses-2" class="level3">
+<h3 class="anchored" data-anchor-id="hypotheses-2">Hypotheses</h3>
+<p><span class="math display">\[
+H_0: \rho_s = 0
+\]</span></p>
+<p><span class="math display">\[
+H_1: \rho_s \neq 0
+\]</span></p>
+<p>Where <span class="math inline">\(\rho_s\)</span> represents the population Spearman rank correlation coefficient.</p>
+<p>We use a significance level of <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+</section>
+<section id="spearman-correlation-test-1" class="level3">
+<h3 class="anchored" data-anchor-id="spearman-correlation-test-1">Spearman Correlation Test</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(q3_data<span class="sc">$</span>physicians,</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>         q3_data<span class="sc">$</span>infant_mort,</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  q3_data$physicians and q3_data$infant_mort
+S = 598021, p-value &lt; 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.8372393 </code></pre>
+</div>
+</div>
+<p>Spearman’s correlation coefficient is -0.837, with a p-value less than 0.05. Therefore, we reject the null hypothesis.</p>
+<p>This indicates a strong, statistically significant negative relationship between the number of physicians and infant mortality. Countries with more physicians tend to have lower infant mortality rates.</p>
+</section>
+<section id="sensitivity-analysis-2" class="level3">
+<h3 class="anchored" data-anchor-id="sensitivity-analysis-2">Sensitivity Analysis</h3>
+<p>We repeat Spearman’s correlation test after temporarily excluding the highest infant mortality observation to check whether it affects our conclusion.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>q3_sensitivity <span class="ot">&lt;-</span> q3_data[<span class="sc">-</span><span class="fu">which.max</span>(q3_data<span class="sc">$</span>infant_mort), ]</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(q3_sensitivity<span class="sc">$</span>physicians,</span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>         q3_sensitivity<span class="sc">$</span>infant_mort,</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  q3_sensitivity$physicians and q3_sensitivity$infant_mort
+S = 582527, p-value &lt; 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.8332882 </code></pre>
+</div>
+</div>
+<p>After excluding the highest infant mortality observation, Spearman’s correlation remains strong and negative (rho = -0.833, p &lt; 0.05).</p>
+<p>The result is very similar to the original correlation (-0.837), suggesting that the extreme observation has little effect on our conclusion.</p>
+</section>
+<section id="conclusion-for-q3" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion-for-q3">Conclusion for Q3</h3>
+<p>The results show a strong, statistically significant negative relationship between the number of physicians and infant mortality in 2022.</p>
+<p>Countries with more physicians per 1,000 people tend to have lower infant mortality rates. The sensitivity analysis supports this finding.</p>
+<p>However, 42.40% of physician observations are missing, which may affect how representative our results are. Also, correlation does not imply causation.</p>
+</section>
+</section>
+</section>
+<section id="overall-conclusion" class="level1">
+<h1>Overall Conclusion</h1>
+<p>This project investigated factors associated with infant mortality across countries in 2022 using World Bank data.</p>
+<p>Our results show that:</p>
+<ul>
+<li><strong>RQ1:</strong> Mean infant mortality differs significantly across income groups. Low-income countries have the highest rates, while high-income countries have the lowest.</li>
+<li><strong>RQ2:</strong> GDP per capita has a strong negative correlation with infant mortality (rho = -0.854).</li>
+<li><strong>RQ3:</strong> The number of physicians has a strong negative correlation with infant mortality (rho = -0.837).</li>
+</ul>
+<p>The sensitivity analyses showed that our main conclusions remained similar after excluding the highest infant mortality observation.</p>
+<p>Overall, countries with higher income levels, higher GDP per capita, and more physicians tend to have lower infant mortality rates.</p>
+<p>These findings show statistical associations, but they do not prove that economic conditions or physician availability directly cause changes in infant mortality.</p>
+</section>
+<section id="limitations" class="level1">
+<h1>Limitations</h1>
+<p>This study has some limitations.</p>
+<p>First, the study uses observational data from 2022 only. Therefore, we cannot examine changes over time or establish causal relationships.</p>
+<p>Second, some variables have missing values, especially physicians (42.40%). Missing values are also not evenly distributed across income groups, which may introduce bias and affect our results.</p>
+<p>Third, the data contain extreme observations. Although our sensitivity analyses showed similar results after excluding the highest infant mortality observation, other extreme values may still affect the analysis.</p>
+<p>Finally, the normality and equal variance assumptions were not satisfied in Q1. We used Welch ANOVA to address unequal variances, but non-normality remains a limitation.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<p>The dataset was obtained from the World Bank’s World Development Indicators for 2022. Historical World Bank income classifications were used to group countries by income level.</p>
+<p><strong>World Development Indicators:</strong> databank.worldbank.org/source/world-development-indicators.</p>
+<p><strong>Income classifications:</strong> https://datahelpdesk.worldbank.org/knowledgebase/articles/378834-how-does-the-world-bank-classify-countries</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
